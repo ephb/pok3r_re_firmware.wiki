@@ -1,0 +1,75 @@
+## POK3R Notes
+
+### General
+- Holtek HT32F1655
+    - ARM Cortex M3
+    - 128KB Flash
+    - 32KB SRAM
+    - 64LQFP
+- GD25Q40
+    - 4Mbit EEPROM
+
+### Updater
+The updater executable contains the firmware update, encrypted twice. It is decrypted once by
+the updater (package encryption), sent to the keyboard, and decrypted again (firmware encryption)
+before being written to flash.
+
+The updater also contains an info block for the firmware, which has the size of the firmware, the
+version, and some string for the UI. This is encrypted only by the package encryption method.
+
+The Windows program version string identifies the program name as "FWUpdate.exe", and the other
+fields are "TODO: <field name in chinese characters>.
+
+### PCB
+
+#### Header CN2
+- Pin 1: 3.3V
+- Pin 2: SWDIO
+- Pin 3: SWCLK
+- Pin 4: nRST
+- Pin 5: GND
+
+#### Boot Mode
+- BOOT_0: 0
+- BOOT_1: 0
+
+SRAM booting? Doesn't make sense to me. It looks like the controller actually gets the vector
+table from `0x0` in flash, boots the builtin firmware, then jumps to the main firmware at `0x2C00`.
+
+#### JTAG to SWD
+- SWDCK: TCK
+- SWDIO: TMS
+
+### Firmware
+
+USB VID/PID: 0x04d9/0x0141
+
+#### USB Descriptor Hierarchy
+- usb_device_desc
+    - usb_config_desc
+        - usb_interface0_desc
+            - usb_endpoint1_desc
+            - usb_hid0_desc
+                - usb_report0_desc
+        - usb_interface1_desc
+            - usb_endpoint3_desc
+            - usb_endpoint4_desc
+            - usb_hid1_desc
+                - usb_report1_desc
+        - usb_interface2_desc
+            - usb_endpoint2_desc
+            - usb_hid2_desc
+                - usb_report2_desc
+- usb_str0_desc
+- usb_str1_desc
+
+Interface 0 is a HID subclass 1 (Boot Interface) keyboard. Interface 1 is a vendor-defined HID
+protocol for firmware updates. Interface 2 is a HID subclass 0 keyboard, which supports NKRO,
+mouse controls, media keys and system controls.
+
+#### Firmware Updaters
+- POK3R_V113.exe
+- POK3R_V114.exe
+- POK3R_V115.exe
+- POK3R_V116.exe
+- POK3R_V117.exe
