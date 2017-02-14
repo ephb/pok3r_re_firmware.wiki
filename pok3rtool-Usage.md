@@ -8,8 +8,11 @@ The `pok3rtool` executable is built with CMake. You will need the LibChaos submo
 ### Commands
 
 `version`
+
     Get the version from a POK3R, POK3R RGB, or CORE
+
 `setversion <version>`
+
 `info`
 `reboot`
 `bootloader`
