@@ -12,6 +12,7 @@
 ### PCB
 
 #### Header CN3
+This is a 100mil SWD debug header. To use a debugger, you will likely need to make a custom adapter cable, and solder something to this header.
 - Pin 1: 3.3V?
 - Pin 2: SWDIO
 - Pin 3: SWCLK
