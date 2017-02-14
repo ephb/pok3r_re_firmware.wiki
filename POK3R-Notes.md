@@ -42,6 +42,8 @@ table from `0x0` in flash, boots the builtin firmware, then jumps to the main fi
 
 ### Firmware
 
+Version Address: `0x2800`  
+Firmware Address: `0x2C00`  
 USB VID/PID: 0x04d9/0x0141
 
 #### USB Descriptor Hierarchy
