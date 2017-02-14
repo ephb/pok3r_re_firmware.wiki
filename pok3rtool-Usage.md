@@ -10,7 +10,7 @@ The `pok3rtool` executable is built with CMake. You will need the LibChaos submo
 Read the version from the keyboard.
 
 `setversion <version>`  
-Write the version to the keyboard.
+Write the version to the keyboard. The version can be any string value, within a reasonable length.
 
 `info`  
 Read miscellaneous information from the keyboard. For development.
@@ -27,7 +27,7 @@ On patched firmware, read the contents of flash out of the keyboard. For develop
 `flash <version> <firmware>`  
 Write new firmware and version to the keyboard.
 
-### Flags
+### Global Flags
 `--ok`  
 Suppress warning message.
 
@@ -36,3 +36,13 @@ Force connecting to POK3R.
 
 `--pok3r-rgb`  
 Force connecting to POK3R RGB.
+
+### Examples
+`./pok3rtool version --ok`  
+Read the version from any device.
+
+`./pok3rtool bootloader --ok --pok3r`  
+Reset to the bootloader firmware on a POK3R.
+
+`./pok3rtool flash --ok --pok3r-rgb V130 disassemble/pok3r_rgb/v130/firmware_v130.bin`  
+Upload firmware to a POK3R RGB, set the version "V130".
