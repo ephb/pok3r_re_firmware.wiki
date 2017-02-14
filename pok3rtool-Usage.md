@@ -7,7 +7,7 @@ The `pok3rtool` executable is built with CMake. You will need the LibChaos submo
 
 To elaborate on the above warning, most of the pok3rtool commands are read-only, and reasonably safe. The two commands that modify flash, `setversion` and `flash`, should be used carefully. For example, there is no good way for the `flash` command to tell if the provided file is really valid firmware. There is some protection in the bootloader from jumping blindly into any data, but if broken firmware is uploaded, the bootloader may get stuck in a hard fault loop. There is no way to prevent the bootloader from starting the main firmware, so this effectively bricks the keyboard.
 
-In case the above happens to you, and you have access to a hardware debugger (eg. Segger J-Link), this is easily fixed by erasing the version page in flash. Using OpenOCD ( (patched with HT32 flash support)[https://github.com/ChaoticConundrum/openocd-ht32] ), in the telnet prompt, type `flash erase_address VERSION_ADDRESS 0x400`, where `VERSION_ADDRESS` is the base address of the firmware version information. See the corresponding wiki page for your keyboard.
+In case the above happens to you, and you have access to a hardware debugger (eg. Segger J-Link), this is easily fixed by erasing the version page in flash. Using OpenOCD (patched with HT32 flash support)[https://github.com/ChaoticConundrum/openocd-ht32], in the telnet prompt, type `flash erase_address VERSION_ADDRESS 0x400`, where `VERSION_ADDRESS` is the base address of the firmware version information. See the corresponding wiki page for your keyboard.
 
 ### Commands
 `version`  
