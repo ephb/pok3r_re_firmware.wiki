@@ -6,20 +6,33 @@ The `pok3rtool` executable is built with CMake. You will need the LibChaos submo
 **WARNING: THIS TOOL IS RELATIVELY UNTESTED, AND HAS A VERY REAL RISK OF CORRUPTING YOUR KEYBOARD, MAKING IT UNUSABLE WITHOUT EXPENSIVE DEVELOPMENT TOOLS. PROCEED AT YOUR OWN RISK.**
 
 ### Commands
-
 `version`
-
-    Get the version from a POK3R, POK3R RGB, or CORE
+Read the version from the keyboard.
 
 `setversion <version>`
+Write the version to the keyboard.
 
 `info`
+Read miscellaneous information from the keyboard. For development.
+
 `reboot`
+Reset the keyboard to the main firmware.
+
 `bootloader`
+Reset the keyboard to the bootloader firmware.
+
 `dump <output>`
+On patched firmware, read the contents of flash out of the keyboard. For development.
+
 `flash <version> <firmware>`
+Write new firmware and version to the keyboard.
 
 ### Flags
+`--ok`
+Suppress warning message.
 
-    `--pok3r` Force connecting to POK3R
-    `--pok3r-rgb` Force connecting to POK3R RGB
+`--pok3r`
+Force connecting to POK3R.
+
+`--pok3r-rgb`
+Force connecting to POK3R RGB.
