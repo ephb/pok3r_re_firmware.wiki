@@ -6,8 +6,7 @@ The `pok3rtool` executable is built with CMake. You will need the LibChaos submo
 **WARNING: THIS TOOL IS RELATIVELY UNTESTED, AND HAS A VERY REAL RISK OF CORRUPTING YOUR KEYBOARD, MAKING IT UNUSABLE WITHOUT EXPENSIVE DEVELOPMENT TOOLS. PROCEED AT YOUR OWN RISK.**
 
 ### Commands
-`version`
-
+`version`  
 Read the version from the keyboard.
 
 `setversion <version>`
