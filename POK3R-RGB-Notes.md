@@ -40,7 +40,8 @@ The Windows program version string info identifies the company and copyright as 
 and also names the program "FWUpdate.exe".
 
 ### Firmware
-
+Version Address: `0x3000`  
+Firmware Address: `0x3400`  
 USB VID/PID: 0x04d9/0x0167
 
 #### Firmware Updaters
