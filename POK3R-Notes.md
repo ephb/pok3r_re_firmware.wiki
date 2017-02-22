@@ -7,7 +7,14 @@
     - 32KB SRAM
     - 64LQFP
 - GD25Q40
-    - 4Mbit EEPROM
+    - 4Mbit SPI Flash
+
+### Firmware
+Version Address: `0x2800`
+Firmware Address: `0x2C00`
+
+Firmware VID/PID: 0x04d9/0x0141
+Bootloader VID/PID: 0x04d9/0x1141
 
 ### Updater
 The updater executable contains the firmware update, encrypted twice. It is decrypted once by
@@ -22,6 +29,8 @@ fields are "TODO: <field name in chinese characters>.
 
 ### PCB
 
+Marking: VORTEX_DUAL_60_V1.1_20140331
+
 #### Header CN2
 This is a 100mil SWD debug header. To use a debugger, you will likely need to make a custom adapter cable, and solder something to this header.
 - Pin 1: 3.3V
@@ -30,9 +39,17 @@ This is a 100mil SWD debug header. To use a debugger, you will likely need to ma
 - Pin 4: nRST
 - Pin 5: GND
 
+#### Header SEL1
+- Pin 1: BOOT0
+- Pin 2: GND
+
+#### Header SEL2
+- Pin 1: BOOT1
+- Pin 2: GND
+
 #### Boot Mode
-- BOOT_0: 0
-- BOOT_1: 0
+- BOOT0: SEL1 (weak internal pull-up)
+- BOOT1: SEL2 (weak internal pull-up)
 
 SRAM booting? Doesn't make sense to me. It looks like the controller actually gets the vector
 table from `0x0` in flash, boots the builtin firmware, then jumps to the main firmware at `0x2C00`.
@@ -40,11 +57,6 @@ table from `0x0` in flash, boots the builtin firmware, then jumps to the main fi
 #### JTAG to SWD
 - SWDCK: TCK
 - SWDIO: TMS
-
-### Firmware
-Version Address: `0x2800`  
-Firmware Address: `0x2C00`  
-USB VID/PID: 0x04d9/0x0141
 
 #### USB Descriptor Hierarchy
 - usb_device_desc
@@ -68,10 +80,3 @@ USB VID/PID: 0x04d9/0x0141
 Interface 0 is a HID subclass 1 (Boot Interface) keyboard. Interface 1 is a vendor-defined HID
 protocol for firmware updates. Interface 2 is a HID subclass 0 keyboard, which supports NKRO,
 mouse controls, media keys and system controls.
-
-#### Firmware Updaters
-- POK3R_V113.exe
-- POK3R_V114.exe
-- POK3R_V115.exe
-- POK3R_V116.exe
-- POK3R_V117.exe
