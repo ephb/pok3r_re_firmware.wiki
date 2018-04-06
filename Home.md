@@ -1,1 +1,1 @@
-The wiki contains various notes and specs related to the POK3R, POK3R RGB, Vortex CORE, and the pok3r_custom firmware. Eventually there will also be documentation here for using pok3rtool and the pok3r_custom firmware.
+This wiki contains various notes and specs related to the POK3R, POK3R RGB, Vortex CORE, and other related keyboards.
