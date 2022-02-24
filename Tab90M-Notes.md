@@ -22,6 +22,7 @@ Marking:
 
 
 KA01E56122H010-AH0820 V05
+
 CYKB265 v5.0.0 20180820
 
 #### Header CN2
@@ -39,3 +40,6 @@ This is a 100mil SWD debug header. To use a debugger, you will likely need to ma
 
 - Pin 1: BOOT1
 - Pin 2: GND
+
+#### Additional Notes
+Pads exist for RGB LEDs. It is likely possible to add them as it adding them works on the Vortex Vibe.
