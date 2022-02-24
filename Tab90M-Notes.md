@@ -42,4 +42,5 @@ This is a 100mil SWD debug header. To use a debugger, you will likely need to ma
 - Pin 2: GND
 
 #### Additional Notes
-Pads exist for RGB LEDs. It is likely possible to add them as it adding them works on the Vortex Vibe.
+Tab90m main PCB is shared with the Tab90 [proof](https://youtu.be/9NujWEl5gH0?t=542) but the latter has an additional PCB for Bluetooth and battery management.
+It has pads for per switch RGB LEDs. It is likely possible to add them as it adding them works on the Vortex Vibe.
