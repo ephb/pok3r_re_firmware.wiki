@@ -15,13 +15,10 @@ My device is the ISO-DE version of the Tab90m. This seems to be noted in the PCB
 ### PCB
 Marking: 
 
-|VT2090MBR|
-|EU2|EU1|US2|US1|
-|   |   |   |   |
-
-|VT2090MN|
-|EU2|EU1|US2|US1|
-|   | x |   |   |
+| VT2090MBR |     |     |     | VT2090MN |     |     |     |
+|-----------|-----|-----|-----|----------|-----|-----|-----|
+| EU2       | EU1 | US2 | US1 | EU2      | EU1 | US2 | US1 |
+|           |     |     |     |          | x   |     |     |
 
 
 KA01E56122H010-AH0820 V05
@@ -29,6 +26,7 @@ CYKB265 v5.0.0 20180820
 
 #### Header CN2
 (unconfirmed)
+
 This is a 100mil SWD debug header. To use a debugger, you will likely need to make a custom adapter cable, and solder something to this header.
 - Pin 1: 3.3V
 - Pin 2: SWDIO
@@ -38,5 +36,6 @@ This is a 100mil SWD debug header. To use a debugger, you will likely need to ma
 
 #### Header SEL2
 (unconfirmed)
+
 - Pin 1: BOOT1
 - Pin 2: GND
